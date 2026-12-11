@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="השוואת וילות ומסלולים לקבוצה של תשעה בכרתים, חלקידיקי ופאפוס.">
+  <title>רווקים לוטר</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
+  <script src="./data.js?v=3" defer></script>
+  <script src="./app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="masthead" id="top">
+    <div class="shell topbar">
+      <a class="brand" href="#top">רווקים <span>לוטר</span></a>
+      <nav aria-label="ניווט ראשי">
+        <a href="#villas">וילות</a><a href="#map-section">מפה</a><a href="#activities">אטרקציות</a><a href="#flights">טיסות</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="hero-date">מאי 2027 <span>·</span> 9 חברים</p>
+        <h1 id="hero-title">רווקים <br><em>לוטר</em></h1>
+        <p>וילה עם בריכה, יום על המים ולילה בעיר.<br>משווים בין כרתים, חלקידיקי ופאפוס.</p>
+        <a class="button primary" href="#villas">להשוואת הווילות</a>
+      </div>
+      <a class="hero-credit" href="https://www.visit-halkidiki.gr/portfolio-view/diaporos-island/" target="_blank" rel="noopener noreferrer">דיאפורוס, חלקידיקי · Visit Halkidiki</a>
+    </section>
+
+    <section id="villas" class="section" aria-labelledby="villa-title">
+      <div class="section-heading">
+        <div><h2 id="villa-title">איפה ישנים?</h2><p>מחירי הווילות מוצגים לפי התאריכים שבהם נמצאו.</p></div>
+        <label class="control">מיון <select id="sort-villas"><option value="fit">התאמה ל־9</option><option value="total">מחיר כולל</option><option value="night">מחיר ללילה</option></select></label>
+      </div>
+      <div class="toolbar">
+        <div id="villa-filters" class="chips" role="group" aria-label="סינון לפי יעד"></div>
+        <span id="villa-count" class="muted" aria-live="polite"></span>
+      </div>
+      <div id="villa-grid" class="villa-grid"></div>
+    </section>
+
+    <section id="map-section" class="section" aria-labelledby="map-title">
+      <div class="section-heading"><div><h2 id="map-title">על המפה</h2><p>בחרו אזור כדי לראות לינה, אטרקציות ושדות תעופה.</p></div></div>
+      <div id="map-filters" class="chips" role="group" aria-label="אזור במפה"></div>
+      <div class="map-layout">
+        <div class="map-frame">
+          <div id="map" aria-label="מפת היעד"></div>
+          <p id="map-message" class="map-message" role="status">טוען מפה…</p>
+        </div>
+        <aside class="map-sidebar" aria-label="סימונים">
+          <div class="legend"><span class="key stay">וילה</span><span class="key activity">אטרקציה</span><span class="key airport">שדה תעופה</span></div>
+          <div id="map-list" class="map-list"></div>
+          <p class="small muted">סימון משוער מציין אזור. לניווט לווילה יש לבדוק את הכתובת במודעה.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="activities" class="section" aria-labelledby="activity-title">
+      <div class="section-heading"><div><h2 id="activity-title">מה עושים באזור?</h2><p>יום על המים, קצת אקשן ומקומות לצאת אליהם בערב.</p></div></div>
+      <div id="activity-filters" class="chips" role="group" aria-label="אזור האטרקציות"></div>
+      <div id="activity-grid" class="activity-grid"></div>
+    </section>
+
+    <section id="flights" class="section flight-panel" aria-labelledby="flight-title">
+      <div class="section-heading"><div><h2 id="flight-title">טיסות מנתב״ג</h2><p>בחרו תאריכים לפי הווילה או החוויה המועדפת. החיפוש מיועד ל־9 מבוגרים.</p></div></div>
+      <form id="flight-form" class="flight-form">
+        <label class="control">שדה יעד <select id="airport"></select></label>
+        <label class="control">הלוך <input id="depart" type="date" value="2027-05-06" required></label>
+        <label class="control">חזור <input id="return" type="date" value="2027-05-09" required></label>
+        <button type="submit" class="button primary">לחיפוש טיסות</button>
+      </form>
+      <div id="flight-schedule"></div>
+    </section>
+    <noscript><p>יש להפעיל JavaScript כדי להציג את הווילות, המפה והאטרקציות.</p></noscript>
+  </main>
+  <footer class="shell footer"><a class="brand" href="#top">רווקים <span>לוטר</span></a><p>יש לבדוק מחיר, זמינות וכללי אירוח לפני הזמנה.</p></footer>
+
+  <dialog id="villa-dialog" aria-labelledby="detail-title">
+    <form method="dialog"><button class="dialog-close" aria-label="סגירה">×</button></form>
+    <div id="villa-detail"></div>
+  </dialog>
+</body>
+</html>

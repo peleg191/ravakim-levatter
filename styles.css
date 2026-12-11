@@ -1,0 +1,123 @@
+:root {
+  --paper:#f4f4ec; --surface:#fff; --ink:#102e2e; --muted:#506663; --teal:#00635a;
+  --line:#d9e1d9; --lime:#d1ef78; --soft:#e6eee7; --radius:22px;
+  font-family:Heebo,Arial,sans-serif; color:var(--ink); background:var(--paper);
+}
+*,*::before,*::after {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {margin:0; font-size:16px}
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {color:var(--teal); text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #a26000; outline-offset:3px}
+.shell {width:min(1240px,calc(100% - 72px)); margin-inline:auto}
+.masthead {border-bottom:1px solid var(--line)}
+.topbar,.footer {min-height:76px; display:flex; justify-content:space-between; align-items:center; gap:20px}
+.brand {font-weight:900; font-size:1.5rem; text-decoration:none; color:var(--ink); white-space:nowrap}
+.brand span {color:var(--teal)}
+nav {display:flex; gap:clamp(12px,3vw,36px)}
+nav a {font-weight:700; text-decoration:none; color:var(--ink)}
+.hero {position:relative; isolation:isolate; min-height:520px; margin-block:26px 0; border-radius:30px; overflow:hidden; display:flex; align-items:center; color:white;
+  background:#004d51 url('https://www.visit-halkidiki.gr/wp-content/uploads/2020/01/diaporos-blue-lagoon.jpg') center 48%/cover no-repeat}
+.hero::before {content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(270deg,#061f26ec 0%,#092327ba 32%,#0a353947 70%,#103a411c 100%)}
+.hero-content {padding:50px clamp(25px,6vw,78px) 66px}
+.hero-date {font-weight:700; margin:0 0 10px; display:inline-block; padding:6px 12px; border:1px solid #ffffff75; border-radius:999px}
+.hero-date span {margin-inline:4px}
+h1,h2,h3,p {margin-top:0}
+h1 {font-size:clamp(3rem,7.2vw,6rem); font-weight:900; line-height:1.02; margin-bottom:20px; letter-spacing:-.055em}
+h1 em {font-style:normal; color:var(--lime)}
+.hero-content > p:not(.hero-date) {font-size:clamp(1rem,2vw,1.25rem); line-height:1.55; margin-bottom:24px}
+.hero-credit {position:absolute; inset-inline-end:16px; bottom:14px; padding:4px 8px; background:#092525bd; border-radius:6px; font-size:.82rem; color:white}
+.button {display:inline-flex; min-height:44px; align-items:center; justify-content:center; padding:8px 17px; color:var(--ink); border:1px solid var(--line); border-radius:12px; text-decoration:none; font-weight:800; background:var(--surface)}
+.primary {background:var(--lime); border-color:transparent; color:#19312a}
+.button:hover {border-color:var(--teal)}
+.section {margin-block:62px; scroll-margin-top:20px}
+.section-heading {display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:17px}
+.section-heading h2 {font-weight:900; font-size:clamp(2rem,4vw,3.25rem); line-height:1.12; margin-bottom:5px; letter-spacing:-.035em}
+.section-heading p,.muted {color:var(--muted)}
+.section-heading p {margin-bottom:0}
+.toolbar {display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px}
+.chips {display:flex; flex-wrap:wrap; gap:8px}
+.chips button {border:1px solid var(--line); border-radius:999px; padding:7px 16px; min-height:42px; font-weight:700; background:#ffffff89; color:var(--ink)}
+.chips button[aria-pressed="true"] {background:var(--ink); color:white; border-color:var(--ink)}
+.control {display:grid; gap:5px; font-size:.91rem; font-weight:700}
+.control :is(select,input) {color:var(--ink); background:white; min-height:43px; border:1px solid var(--line); border-radius:10px; padding:7px 11px; min-width:0}
+.villa-grid,.activity-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.card {border-radius:var(--radius); overflow:hidden; background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; min-width:0}
+.media {position:relative; display:grid; place-items:center; aspect-ratio:16/10; margin:0; background:linear-gradient(150deg,#0a4e51,#287f77); color:white; overflow:hidden}
+.media img {width:100%; height:100%; position:absolute; inset:0; object-fit:cover}
+.media > span {padding:14px; text-align:center}
+.media-credit {position:absolute; inset-inline-end:9px; bottom:8px; color:white; background:#0c242ad9; padding:2px 7px; font-size:.76rem; border-radius:4px}
+.status {position:absolute; inset-inline-start:10px; top:10px; border-radius:999px; padding:4px 10px; background:#e9f0e9; color:#163c31; font-size:.85rem; font-weight:800}
+.status.no {background:#fff1e4;color:#87361c}
+.status.check {background:#fff4d6;color:#694717}
+.card-body {display:flex; flex-direction:column; flex:1; padding:18px}
+.card h3 {font-size:1.28rem; line-height:1.2; margin-bottom:7px}
+.card h3 bdi {display:inline-block}
+.place {font-size:.92rem;color:var(--teal);font-weight:800;margin-bottom:6px}
+.card-description {color:var(--muted);margin-bottom:13px}
+.meta {display:flex; flex-wrap:wrap; gap:5px 12px; color:var(--muted); margin-bottom:12px; font-size:.91rem}
+.quote {margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:.9rem; color:var(--muted)}
+.quote strong {font-size:1.55rem; color:var(--ink); display:block; line-height:1.2}
+.actions {display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.actions .button {font-size:.91rem}
+.map-layout {display:grid; grid-template-columns:1fr 280px; gap:14px; margin-top:14px}
+.map-frame {position:relative; min-height:485px; background:#deebe6; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+#map {height:100%; min-height:485px; direction:ltr}
+.map-message {position:absolute; inset:0; display:grid; place-content:center; text-align:center; padding:20px; color:var(--ink); pointer-events:none}
+.map-message[hidden] {display:none}
+.map-sidebar {padding:15px;background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.legend {display:flex; flex-wrap:wrap; gap:8px 14px; font-weight:700; font-size:.88rem; margin-bottom:8px}
+.key::before {content:"";display:inline-block; width:10px;height:10px; border-radius:50%; margin-inline-end:5px;background:var(--pin)}
+.stay {--pin:#00635a}.activity {--pin:#b6492c}.airport {--pin:#3454a0}
+.map-list {max-height:350px;overflow:auto}
+.map-row {display:flex; align-items:center; justify-content:space-between; gap:4px; border-bottom:1px solid var(--line)}
+.map-row button {color:var(--ink);text-align:start;padding:8px 2px;background:none;border:0;flex:1}
+.map-row button:hover,.map-row button[aria-current="true"] {color:var(--teal); font-weight:800}
+.map-row a {font-size:.85rem;padding:8px 2px}
+.small {font-size:.88rem;margin:10px 0 0}
+.pin {width:29px;height:29px;padding:0;box-shadow:0 1px 5px #0008;background:var(--pin);color:white;border:2px solid white;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.pin.selected {outline:3px solid #1c2c2c; outline-offset:2px}
+.maplibregl-popup-content {direction:rtl; text-align:right; font-family:Heebo,Arial,sans-serif; font-size:.9rem}
+.activity-grid {margin-top:14px}
+.activity-grid .media {aspect-ratio:16/9}
+.activity-grid .actions {margin-top:auto}
+.flight-panel {border-radius:var(--radius); background:var(--soft); padding:clamp(18px,4vw,38px)}
+.flight-form {display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end;margin:22px 0}
+.flight-table {border-collapse:collapse;width:100%; margin-top:10px}
+.flight-table :is(th,td) {padding:8px 10px; border-block-end:1px solid #c9d7cd; text-align:start}
+.footer {border-top:1px solid var(--line); margin-top:55px; color:var(--muted)}
+.footer p {margin:0}
+dialog {border:1px solid var(--line); border-radius:var(--radius); width:min(800px,calc(100% - 26px)); max-height:calc(100% - 26px); padding:0; color:var(--ink); background:var(--surface); overscroll-behavior:contain}
+dialog::backdrop {background:#0b2725b5}
+.dialog-close {position:sticky; top:10px; z-index:2; float:left; margin:10px; width:42px;height:42px; border:1px solid var(--line); border-radius:50%; background:white;color:var(--ink);font-size:1.4rem}
+.detail-body {padding:22px 26px}
+.detail-body h2 {margin:4px 0 8px}
+.gallery {display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));clear:both;padding:0 10px}
+.gallery .media {border-radius:12px}
+.detail-nearby {margin-block:18px 0;padding-block-start:12px;border-top:1px solid var(--line)}
+.detail-nearby ul {margin-block:5px 0; padding-inline-start:20px}
+@media (max-width:950px) {
+  .shell {width:calc(100% - 40px)}
+  .villa-grid,.activity-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:670px) {
+  .shell {width:calc(100% - 24px)}
+  .topbar {min-height:64px;gap:8px}
+  .brand {font-size:1.2rem}
+  nav {gap:11px;font-size:.89rem}
+  .hero {min-height:440px;margin-top:13px;border-radius:20px}
+  .hero::before {background:linear-gradient(270deg,#061f26ee,#07383879)}
+  .section {margin-block:44px}
+  .villa-grid,.activity-grid,.map-layout {grid-template-columns:1fr}
+  .map-frame,#map {min-height:345px}
+  .flight-form {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flight-form label:first-child,.flight-form button {grid-column:1/-1}
+  .flight-table :is(th,td) {padding:6px 4px;font-size:.88rem}
+  .footer {align-items:start;flex-direction:column;padding-block:12px;gap:5px}
+}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+.media img[hidden] {display:none}
+.detail-dates {display:flex; align-items:end; flex-wrap:wrap; gap:8px}
+.detail-dates .control {min-width:135px}
+.detail-nearby h3 {margin-bottom:9px}
