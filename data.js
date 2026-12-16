@@ -23,6 +23,15 @@ const airbnb = 'https://www.airbnb.com/rooms/';
 const smaris = 'https://smariscollection.com/houses-list/?roomid=5&view=roomdetails';
 const halkPhotoSource = 'https://www.visit-halkidiki.gr/portfolio-view/diaporos-island/';
 
+function heraklionQuote(amount, currency) {
+  // Exchange rates from the workbook.
+  const rate = {EUR:4.05, USD:3.65}[currency];
+  return {
+    total:amount * rate, in:'2027-05-06', out:'2027-05-10', guests:8, perPerson:true,
+    label:`אומדן מהגיליון (${currency} ${amount.toLocaleString('en-US')}) · מחיר וזמינות לבדיקה`,
+  };
+}
+
 const villas = [
   {
     id:'zeus', region:'paphos', name:'Panoramic Seaview Villa Zeus', place:'פאיה, פאפוס',
@@ -69,6 +78,88 @@ const villas = [
     url:airbnb+'34388884', source:'Airbnb', alternate:smaris, photoSource:smaris, photoCredit:'Smaris Collection',
     mapQuery:'Casa Della Vita villa by Smaris Collection Gouves', point:[35.311,25.308],
     photos:['https://smariscollection.com/wp-content/plugins/vikbooking/site/resources/uploads/1casa_main2.jpg'],
+  },
+  {
+    id:'charlise', region:'crete', name:'Villa Charlise by Cretevasion', place:'אנופולי, ליד קוקיני חאני',
+    guests:'עד 10 אורחים', beds:'4 חדרי שינה · 4 חדרי רחצה ושירותים נוספים', fit:'check', status:'כללי מסיבות סותרים',
+    summary:'בריכה פרטית, מנגל והסעה משדה התעופה לפי המפעיל.',
+    detail:'ב־Expedia מצוין שמותר לערוך אירועים ושמוזיקה חזקה מותרת עד 01:00. ב־Booking.com מצוין שמסיבות רווקים אסורות. בקשו מהמפעיל אישור בכתב למסיבת רווקים ולשעות המוזיקה.',
+    quote:heraklionQuote(1752, 'EUR'),
+    url:'https://www.expedia.co.uk/Hersonissos-Hotels-Charlise-Luxury-Villa-By-Cretevasion.h19252393.Hotel-Information?chkin=2027-05-06&chkout=2027-05-10&rm1=a8',
+    source:'Expedia', alternate:'https://www.cretevasion.fr/villas/charlise',
+    rulesUrl:'https://www.booking.com/hotel/gr/charlise-villa.html',
+    photoCredit:'Cretevasion', mapQuery:'Villa Charlise Cretevasion Anopoli Heraklion', point:[35.31732,25.25562],
+    photos:['https://static.wixstatic.com/media/e07426_70e8e5cce92d4391b73195421e56387c~mv2.jpg'],
+  },
+  {
+    id:'gregory', region:'crete', name:'Villa Gregory by Cretevasion', place:'אנופולי, ליד קוקיני חאני',
+    guests:'עד 8 אורחים', beds:'4 חדרי שינה · 3 חדרי רחצה', fit:'no', status:'עד 8 · כללי מסיבות סותרים',
+    summary:'וילת אבן עם בריכה פרטית. במודעת המארח מצוין שהבריכה מחוממת בעונה החלשה.',
+    detail:'המפעיל מזהה את הווילה בשם Gregory. מודעת Expedia מציגה שם אחר לאותה וילה ומציינת שאירועים מותרים. ההזמנה דרך Booking.com אוסרת מסיבות רווקים. בקשו מהמפעיל אישור בכתב.',
+    quote:heraklionQuote(1437, 'EUR'),
+    url:'https://www.expedia.com/es/Hersonissos-Hoteles-Charlise-Luxury-Villa-By-Cretevasion.h27326574.Informacion-Hotel?chkin=2027-05-06&chkout=2027-05-10&rm1=a8',
+    source:'Expedia', alternate:'https://www.cretevasion.fr/villas/gregory',
+    rulesUrl:'https://www.booking.com/hotel/gr/gregory-villa-avec-piscine-privee-pres-de-la-mer.en-gb.html',
+    photoCredit:'Cretevasion', mapQuery:'Villa Gregory Cretevasion Anopoli Heraklion', point:[35.303,25.258],
+    photos:['https://static.wixstatic.com/media/2fbbf4_e91ab21b61e34740ac1fd2a8c999e720~mv2.jpg'],
+  },
+  {
+    id:'ampela', region:'crete', name:'Ampela Villa', place:'ונראטו, מדרום להרקליון',
+    guests:'עד 11 אורחים', beds:'4 חדרי שינה · 4 חדרי רחצה', fit:'check', status:'אירוע מחייב הזמנת שתי וילות',
+    summary:'בריכת אינפיניטי פרטית, ג׳קוזי מחומם במרפסת ומנגל.',
+    detail:'ThinkVilla מתירה אירועים רק בהזמנת שתי הווילות במתחם ובתוספת תשלום. אומדן הגיליון הוא עבור Ampela בלבד. לשמונה אורחים יש מיטות בחדרי השינה ואורחים נוספים ישנים בספה או בכורסה נפתחת.',
+    quote:heraklionQuote(1634, 'EUR'),
+    url:'https://www.thinkvilla.gr/villas/ampela-villa-with-pool-spa-whirlpool-heritage/', source:'ThinkVilla',
+    mapQuery:'Ampela Villa ThinkVilla Venerato Crete', point:[35.19811,25.03861],
+    photos:['https://www.thinkvilla.gr/wp-content/uploads/2026/02/accommodation699801.jpg'],
+  },
+  {
+    id:'lumina-sense', region:'crete', name:'Lumina Sense Villas', place:'קאטו גובס, כרתים',
+    guests:'עד 14 בשתי וילות · עד 7 בווילה אחת', beds:'4 חדרי שינה ו־4 חדרי רחצה בשתי הווילות',
+    fit:'check', status:'נדרשת הזמנה של שתי וילות',
+    summary:'שתי וילות עם שני חדרי שינה ובריכה פרטית בכל אחת, במתחם ליד חוף גובס.',
+    detail:'החיפוש לפי הגיליון מחלק שמונה אורחים בין שתי וילות, ארבעה בכל אחת. יש לאשר ששתי הווילות זמינות יחד ולברר את כללי האירוח לקבוצה מול המפעיל.',
+    quote:heraklionQuote(2223, 'USD'),
+    url:'https://uk.hotels.com/ho3734752160/lumina-sense-villas/?chkin=2027-05-06&chkout=2027-05-10&rm1=a4&rm2=a4',
+    source:'Hotels.com', alternate:'https://luminasensevillas.com/villas-accommodation/',
+    photoCredit:'Lumina Sense Villas', mapQuery:'Lumina Sense Villas Kouriton 25 Kato Gouves', point:[35.331136,25.302642],
+    photos:['https://i0.wp.com/luminasensevillas.com/wp-content/uploads/2025/08/Z62_3946-Edit.jpg?resize=1387%2C922&ssl=1'],
+  },
+  {
+    id:'castello-daphnes', region:'crete', name:'Castello Villa Daphnes', place:'דאפנס, מדרום להרקליון',
+    guests:'עד 9 אורחים לפי המפעיל', beds:'4 חדרי שינה · 2 חדרי רחצה לפי המפעיל',
+    fit:'check', status:'יש לברר כללי אירוח',
+    summary:'וילת אבן עם בריכה פרטית וג׳קוזי בכפר דאפנס.',
+    detail:'מספר החדרים שמופיע ב־Hotels.com שונה מתיאור המפעיל. בפרסום נוסף של הווילה נאסרו מסיבות ואירועים. בדקו מול המפעיל מה כלול בהזמנה וקבלו אישור מראש לאופי השהייה.',
+    quote:heraklionQuote(1456, 'USD'),
+    url:'https://uk.hotels.com/ho925773056/castello-villa-daphnes-private-pool-whirlpool-heraklion-greece/?chkin=2027-05-06&chkout=2027-05-10&rm1=a8',
+    source:'Hotels.com', alternate:'https://book-in-greece.com/properties/castello-villa-daphnes/',
+    rulesUrl:'https://cruiseandresorts.com/property/live-like-an-18th-century-local-lord-experience-traditional-cretan-local-life/HA-3212765956',
+    photoSource:'https://uk.hotels.com/ho925773056/castello-villa-daphnes-private-pool-whirlpool-heraklion-greece/',
+    mapQuery:'Castello Villa Daphnes Heraklion Crete', point:[35.216,25.051],
+    photos:['https://images.trvl-media.com/lodging/29000000/28900000/28899200/28899158/06452d90.jpg?impolicy=resizecrop&ra=fit&rw=598'],
+  },
+  {
+    id:'bella-mare', region:'crete', name:'Villa Bella Mare · Wine Dark Sea', place:'רודיה, ממערב להרקליון',
+    guests:'עד 10 אורחים', beds:'5 חדרי שינה · 2 חדרי רחצה ושירותים נוספים',
+    fit:'check', status:'יש לאשר את סוג האירוע',
+    summary:'וילת אבן עם בריכה פרטית, מנגל וגינה הצופה לים.',
+    detail:'המפעיל מאשר חמישה חדרי שינה לעשרה אורחים ומפרסם שירות לאירועים. בקשו אישור למסיבת רווקים ולשעות המוזיקה.',
+    quote:heraklionQuote(3747, 'USD'),
+    url:'https://uk.hotels.com/ho607339456/villa-bella-mare-wine-dark-sea-villas-malevizi-greece/?chkin=2027-05-06&chkout=2027-05-10&rm1=a8',
+    source:'Hotels.com', alternate:'https://www.winedarkseavillas.gr/luxury-villas-in-greece/villa-bella-mare',
+    photoCredit:'Wine Dark Sea Villas', mapQuery:'Villa Bella Mare Wine Dark Sea Rodia Crete', point:[35.36526,25.02055],
+    photos:['https://www.winedarkseavillas.gr/media/1090/bella_mare_pool5.jpg?center=0.5125%2C0.57166666666666666&height=550&mode=crop&quality=75&rnd=131394088510000000&width=800'],
+  },
+  {
+    id:'the-mansion-heraklion', region:'crete', name:'The Mansion Exclusive Villa', place:'רחוב פלמפוריארי, הרקליון',
+    guests:'עד 8 אורחים', beds:'4 חדרי שינה · 4 חדרי רחצה', fit:'no', status:'עד 8 אורחים',
+    summary:'וילה עם בריכה חיצונית, בריכה פנימית מחוממת, ספא וחדר כושר.',
+    detail:'המפעיל מאשר אירוח של עד שמונה. הגיליון מציין תעריף ללא החזר. בקשו הצעה עדכנית ואישור מראש אם מתכננים אירוע.',
+    quote:heraklionQuote(7606, 'USD'),
+    url:'https://www.themansion.gr/', source:'The Mansion',
+    mapQuery:'The Mansion Exclusive Villa Flampouriari Heraklion Crete',
+    photos:['https://static.wixstatic.com/media/b2bd25_89775bbf13a74333843402442c1b4043~mv2.jpg'],
   },
   {
     id:'olea', region:'halkidiki', name:'Olea Pearl Villa', place:'חניוטי, חלקידיקי',

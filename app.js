@@ -54,7 +54,8 @@ function watchImages(element) {
 function quoteMarkup(villa) {
   const q = villa.quote;
   if (!q) return '<div class="quote">אין מחיר בגיליון</div>';
-  const each = q.perPerson ? ` · כ־${money(q.total / 9)} לאדם בחלוקה ל־9` : '';
+  const guests = q.guests ?? 9;
+  const each = q.perPerson ? ` · כ־${money(q.total / guests)} לאדם בחלוקה ל־${guests}` : '';
   return `<div class="quote">
     <strong><bdi>${money(q.total)}</bdi></strong>
     <div>${nights(q)} לילות · <bdi>${shortDate(q.in)}–${shortDate(q.out)}</bdi>${each}</div>
@@ -75,7 +76,7 @@ function renderVillas() {
     const fallback = areaPhotos[villa.region];
     const cover = villa.photos[0] || fallback?.photo;
     const credit = villa.photos.length ? (villa.photoCredit || villa.source) : fallback?.title;
-    const source = villa.photos.length ? (villa.photoSource || villa.url) : fallback?.source;
+    const source = villa.photos.length ? villaPhotoSource(villa) : fallback?.source;
     const status = `<span class="status ${villa.fit}">${escape(villa.status)}</span>`;
     const facts = [villa.guests, villa.beds].filter(Boolean).map(fact => `<span>${escape(fact)}</span>`).join('');
     return `<article class="card" id="card-${villa.id}">
@@ -118,16 +119,28 @@ function datedListing(villa, arrival, departure) {
     url.search = new URLSearchParams({
       checkin:arrival, checkout:departure, group_adults:9, group_children:0, no_rooms:1, selected_currency:'ILS',
     });
+  } else if (url.searchParams.has('rm1')) {
+    url.searchParams.set('chkin', arrival);
+    url.searchParams.set('chkout', departure);
+  } else {
+    return null;
   }
   return url.href;
+}
+
+function villaPhotoSource(villa) {
+  return villa.photoSource || villa.alternate || villa.url;
 }
 
 function openVilla(villa) {
   selectedVilla = villa;
   const fallback = areaPhotos[villa.region];
   const images = villa.photos.length
-    ? villa.photos.map(photo => imageMarkup(photo, villa.name, villa.photoCredit || villa.source, villa.photoSource || villa.url))
+    ? villa.photos.map(photo => imageMarkup(photo, villa.name, villa.photoCredit || villa.source, villaPhotoSource(villa)))
     : [imageMarkup(fallback?.photo, villa.place, fallback?.title, fallback?.source)];
+  const arrivalDate = villa.quote?.in || $('depart').value;
+  const departureDate = villa.quote?.out || $('return').value;
+  const listingSearch = datedListing(villa, arrivalDate, departureDate);
   const nearby = activities.filter(activity => activity.region === villa.region).map(activity =>
     `<li>${external(activity.url, activity.name)} · ${escape(activity.place)}</li>`).join('');
   $('villa-detail').innerHTML = `
@@ -140,15 +153,17 @@ function openVilla(villa) {
       ${villa.previous ? `<p class="small muted">${escape(villa.previous)}</p>` : ''}
       <div class="actions">
         ${villa.point ? '<button type="button" class="button" id="detail-map">מיקום משוער במפה</button>' : ''}
+        ${!villa.point && villa.mapQuery ? external(mapSearch(villa.mapQuery), 'פתיחה ב־Google Maps', 'button') : ''}
         ${villa.alternate ? external(villa.alternate, 'אתר המפעיל', 'button') : ''}
+        ${villa.rulesUrl ? external(villa.rulesUrl, 'כללי אירוח נוספים', 'button') : ''}
         ${external(villa.url, 'למודעה המקורית', 'button')}
       </div>
       <form id="villa-date-form" class="detail-nearby">
         <h3>חיפוש לפי תאריכים</h3>
         <div class="detail-dates">
-          <label class="control">כניסה <input id="villa-arrival" type="date" required value="${villa.quote?.in || $('depart').value}"></label>
-          <label class="control">יציאה <input id="villa-departure" type="date" required value="${villa.quote?.out || $('return').value}"></label>
-          ${villa.url.includes('/Share-') ? '' : '<button type="submit" class="button primary">חיפוש ל־9 במודעה</button>'}
+          <label class="control">כניסה <input id="villa-arrival" type="date" required value="${arrivalDate}"></label>
+          <label class="control">יציאה <input id="villa-departure" type="date" required value="${departureDate}"></label>
+          ${listingSearch ? `<button type="submit" class="button primary">חיפוש ל־${villa.quote?.guests ?? 9} במודעה</button>` : ''}
           <button type="button" class="button" id="detail-flights">בדיקת טיסות בתאריכים האלה</button>
         </div>
       </form>
@@ -166,7 +181,9 @@ function openVilla(villa) {
   $('villa-date-form').addEventListener('input', () => departure.setCustomValidity(''));
   $('villa-date-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    if (datesAreValid(arrival, departure)) window.open(datedListing(villa, arrival.value, departure.value), '_blank', 'noopener,noreferrer');
+    if (listingSearch && datesAreValid(arrival, departure)) {
+      window.open(datedListing(villa, arrival.value, departure.value), '_blank', 'noopener,noreferrer');
+    }
   });
   $('detail-flights').addEventListener('click', () => {
     if (!datesAreValid(arrival, departure)) return;
